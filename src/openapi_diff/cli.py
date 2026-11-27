@@ -21,7 +21,7 @@ from .report import render_json, render_text
 
 def _load_spec(path: str) -> dict[str, Any]:
     """Load and minimally validate an OpenAPI JSON document."""
-    text = Path(path).read_text(encoding="utf-8")
+    text = Path(path).read_text(encoding="utf-8-sig")
     data = json.loads(text)
     if not isinstance(data, dict):
         raise ValueError(f"{path}: top-level JSON value must be an object")
@@ -82,7 +82,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.output:
         try:
-            Path(args.output).write_text(report, encoding="utf-8")
+            output_path = Path(args.output)
+            if output_path.parent != Path("."):
+                output_path.parent.mkdir(parents=True, exist_ok=True)
+            output_path.write_text(report, encoding="utf-8")
         except OSError as exc:
             print(f"openapi-diff: error: {exc}", file=sys.stderr)
             return 2

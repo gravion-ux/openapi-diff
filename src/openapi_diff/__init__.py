@@ -2,6 +2,6 @@
 
 from .differ import Change, DiffResult, compare_specs
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = ["Change", "DiffResult", "compare_specs", "__version__"]
